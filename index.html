@@ -128,6 +128,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
 .panel{display:flex;flex-direction:column;gap:56px}
 .panel[hidden]{display:none}
 .tk-viewport{background:var(--bg);border-radius:10px;padding:24px 16px;overflow-x:auto}
+.tk-dim{color:var(--muted);margin:0 0 6px;padding:0}
 .tk-screen{position:relative;overflow:hidden;outline:2px solid var(--fg);background:#fff;flex:none}
 .tk-track{position:absolute;left:0;top:0;height:100%;background-repeat:repeat-x;will-change:transform}
 .tk-zone{position:absolute;inset:0;pointer-events:none}
@@ -275,7 +276,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       </div>
     </div>
     <div class="readout" id="tk-readout"></div>
-    <div class="tk-viewport" id="tk-vp"><div id="tk-fit" style="padding:2px"><div class="tk-screen" id="tk-screen"><div class="tk-track" id="tk-track"><div class="tk-zone" id="tk-zone"></div></div><span class="label-ad" id="tk-label">Реклама</span></div></div></div>
+    <div class="tk-viewport" id="tk-vp"><div class="tk-dim" id="tk-dim"></div><div id="tk-fit" style="padding:2px"><div class="tk-screen" id="tk-screen"><div class="tk-track" id="tk-track"><div class="tk-zone" id="tk-zone"></div></div><span class="label-ad" id="tk-label">Реклама</span></div></div></div>
     <div class="legend">
       <span><i class="sw" style="background:rgba(31,122,90,.35);border:1px dashed var(--safe)"></i>зона оффера (480 из 728)</span>
       <span><i class="sw" style="border:2px solid var(--fg)"></i>край экрана</span>
@@ -540,10 +541,23 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     // everything stays 1:1 (height, creative, marking); only the visible width is limited by the preview box
     var vp=$('tk-vp'), fit=$('tk-fit');
     var avail=vp.clientWidth-parseFloat(getComputedStyle(vp).paddingLeft)-parseFloat(getComputedStyle(vp).paddingRight)-4;
-    var VW = avail>0 ? Math.min(W, Math.floor(avail)) : W;
+    var VW = W; st.scroll = avail>0 && W > Math.floor(avail);
+    if (st.lastW!==W) { vp.scrollLeft=0; st.lastW=W; }
     var scr=$('tk-screen'); scr.style.width=VW+'px'; scr.style.height=H+'px'; scr.style.transform='none';
     fit.style.width=(VW+4)+'px'; fit.style.height=(H+4)+'px';
     st.vw=VW;
+    // dimension line above the strip: screen width, grey, with arrows
+    var DW=VW+4, cut=VW<W, mid=DW/2, txt=W+' px';
+    var tw=txt.length*7+16;
+    var d='<svg width="'+DW+'" height="18" viewBox="0 0 '+DW+' 18" aria-hidden="true" style="display:block;overflow:visible">'+
+      '<g stroke="currentColor" stroke-width="1" fill="none">'+
+      '<line x1="1" y1="9" x2="'+(mid-tw/2)+'" y2="9"/>'+
+      '<line x1="'+(mid+tw/2)+'" y1="9" x2="'+(DW-1)+'" y2="9"'+(cut?' stroke-dasharray="3 3"':'')+'/>'+
+      '<polyline points="6,5 1,9 6,13"/>'+
+      (cut?'':'<polyline points="'+(DW-6)+',5 '+(DW-1)+',9 '+(DW-6)+',13"/>')+
+      '<line x1="0.5" y1="3" x2="0.5" y2="15"/>'+(cut?'':'<line x1="'+(DW-0.5)+'" y1="3" x2="'+(DW-0.5)+'" y2="15"/>')+
+      '</g><text x="'+mid+'" y="13" text-anchor="middle" fill="currentColor" font-size="12" font-family="Magnit Sans,Onest,sans-serif">'+txt+'</text></svg>';
+    $('tk-dim').innerHTML=d;
     var tr=$('tk-track');
     tr.style.width=(W+tileW*2)+'px';
     tr.style.backgroundImage='url("'+IMG+'")';
@@ -557,7 +571,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     z.innerHTML=html;
     var lab=$('tk-label'); lab.className='label-ad'+(W>=960?' lg':'');
     var fits=zoneW<=W-24;
-    $('tk-readout').innerHTML='<span>Экран <b>'+W+' px</b>'+(st.vw<W?' <span class="note">(видно '+st.vw+' px по ширине, размеры 1 : 1)</span>':'')+'</span>'+
+    $('tk-readout').innerHTML='<span>Экран <b>'+W+' px</b>'+(st.scroll?' <span class="note">(шире окна — прокрутите строку вбок)</span>':'')+'</span>'+
       '<span>Креатив на экране <b>'+fmt(tileW,2)+' × '+H+'</b></span>'+
       '<span class="tag '+(fits?'ok':'')+'">'+(fits?'оффер помещается в экран целиком':'оффер не помещается в экран')+'</span>';
   }
