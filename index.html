@@ -537,14 +537,13 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
   function render(){
     var W=st.w, H=W>=960?90:60;
     var tileW=IW*H/IH, zoneW=tileW*ZW/CW;
-    var scr=$('tk-screen'); scr.style.width=W+'px'; scr.style.height=H+'px';
-    // fit the whole screen into the preview box (scale down if it is wider), so the marking never hides off-box
+    // everything stays 1:1 (height, creative, marking); only the visible width is limited by the preview box
     var vp=$('tk-vp'), fit=$('tk-fit');
-    var avail=vp.clientWidth-parseFloat(getComputedStyle(vp).paddingLeft)-parseFloat(getComputedStyle(vp).paddingRight);
-    var k=avail>0 ? Math.min(1, avail/(W+4)) : 1;
-    scr.style.transform=k<1?('scale('+k+')'):'none'; scr.style.transformOrigin='left top';
-    fit.style.width=(W*k+4)+'px'; fit.style.height=(H*k+4)+'px';
-    st.k=k;
+    var avail=vp.clientWidth-parseFloat(getComputedStyle(vp).paddingLeft)-parseFloat(getComputedStyle(vp).paddingRight)-4;
+    var VW = avail>0 ? Math.min(W, Math.floor(avail)) : W;
+    var scr=$('tk-screen'); scr.style.width=VW+'px'; scr.style.height=H+'px'; scr.style.transform='none';
+    fit.style.width=(VW+4)+'px'; fit.style.height=(H+4)+'px';
+    st.vw=VW;
     var tr=$('tk-track');
     tr.style.width=(W+tileW*2)+'px';
     tr.style.backgroundImage='url("'+IMG+'")';
@@ -558,7 +557,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     z.innerHTML=html;
     var lab=$('tk-label'); lab.className='label-ad'+(W>=960?' lg':'');
     var fits=zoneW<=W-24;
-    $('tk-readout').innerHTML='<span>Экран <b>'+W+' px</b>'+(st.k<1?' <span class="note">(показан в масштабе '+fmt(st.k*100,0)+' %)</span>':'')+'</span>'+
+    $('tk-readout').innerHTML='<span>Экран <b>'+W+' px</b>'+(st.vw<W?' <span class="note">(видно '+st.vw+' px по ширине, размеры 1 : 1)</span>':'')+'</span>'+
       '<span>Креатив на экране <b>'+fmt(tileW,2)+' × '+H+'</b></span>'+
       '<span class="tag '+(fits?'ok':'')+'">'+(fits?'оффер помещается в экран целиком':'оффер не помещается в экран')+'</span>';
   }
