@@ -156,7 +156,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
 
 <div class="wrap">
 
-<nav class="nav" role="tablist" aria-label="Форматы"><a href="#card" role="tab" id="tab-card" aria-controls="panel-card" aria-selected="true">Баннер-карточка товара</a><a href="#ticker" role="tab" id="tab-ticker" aria-controls="panel-ticker" aria-selected="false">Бегущая строка</a></nav>
+<nav class="nav" role="tablist" aria-label="Форматы"><a href="#card" role="tab" id="tab-card" aria-controls="panel-card" aria-selected="true">Баннер-карточка товара</a><a href="#promo" role="tab" id="tab-promo" aria-controls="panel-promo" aria-selected="false">Баннер-карточка акции</a><a href="#ticker" role="tab" id="tab-ticker" aria-controls="panel-ticker" aria-selected="false">Бегущая строка</a></nav>
 
 <div class="panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
 <header>
@@ -170,9 +170,9 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
 <section aria-labelledby="s3">
   <h2 id="s3">Посмотреть обрезку на адаптивах</h2>
   <p class="note">Выберите место и ширину экрана. Слева видно, какая часть главного макета попадает на экран. Справа баннер в натуральную величину, как на сайте.</p>
-  <div class="sim">
+  <div class="sim" id="sim">
     <div class="controls">
-      <div class="seg" role="group" aria-label="Место размещения">
+      <div class="seg" id="seg" role="group" aria-label="Место размещения">
         <button type="button" id="pl-home" data-pl="home" aria-pressed="true">Главная «Новинки»</button>
         <button type="button" id="pl-cat" data-pl="cat" aria-pressed="false">Каталог</button>
       </div>
@@ -237,6 +237,79 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     </tbody>
   </table></div>
   <p class="note">В каталоге баннер занимает всю ячейку карточки. Высота равна самой высокой карточке в ряду, поэтому в соседних рядах может отличаться на 15–30 px. Сторона баннера в ленте чередуется: справа, потом слева.</p>
+</section>
+</div>
+
+<!-- Promo card banner -->
+<div class="panel" id="panel-promo" role="tabpanel" aria-labelledby="tab-promo" hidden>
+<header>
+  <h1>Баннер-карточка акции</h1>
+  <p class="lead">Рекламный баннер в листинге страницы акций magnit.ru/promo-catalog. Встаёт вместо одной карточки акции и повторяет её размер. Это укороченная версия баннера-карточки товара: у карточки акции нет кнопки «В корзину», поэтому баннер ниже.</p>
+</header>
+
+<section aria-labelledby="pr-s1">
+  <h2 id="pr-s1">Посмотреть обрезку на адаптивах</h2>
+  <p class="note">Выберите ширину экрана. Слева видно, какая часть главного макета попадает на экран. Справа баннер в натуральную величину, как на сайте.</p>
+  <div class="sim" id="pr-sim">
+    <div class="controls">
+      <div class="seg" id="pr-seg" role="group" aria-label="Место размещения" style="display:none">
+        <button type="button" data-pl="promo" aria-pressed="true">Страница акций</button>
+      </div>
+      <div class="chips" id="pr-chips" role="group" aria-label="Ширина экрана"></div>
+    </div>
+    <div class="readout" id="pr-readout"></div>
+    <div class="stage">
+      <div class="pane">
+        <span class="eyebrow">Главный макет 576 × 748 и видимая часть</span>
+        <div id="pr-crop-svg"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--shade)"></i>обрезается</span>
+          <span><i class="sw" style="border:2px dashed var(--safe)"></i>безопасная зона</span>
+          <span><i class="sw" style="background:var(--accent-soft);border:1px solid var(--accent)"></i>зона маркировки</span>
+        </div>
+      </div>
+      <div class="pane">
+        <span class="eyebrow">На сайте, 1 : 1 в пикселях</span>
+        <div class="live-box"><div class="slot" id="pr-live"></div></div>
+      </div>
+    </div>
+    <div class="upload">
+      <label class="btn primary" for="pr-file">Загрузить свою картинку</label>
+      <input type="file" id="pr-file" class="vh" accept="image/*">
+      <button type="button" class="btn secondary" id="pr-reset">Сбросить</button>
+      <span class="fileinfo" id="pr-fileinfo"></span>
+    </div>
+    <div class="upwarn" id="pr-upwarn" role="status" hidden></div>
+  </div>
+</section>
+
+<section aria-labelledby="pr-s2">
+  <h2 id="pr-s2">Параметры креатива</h2>
+  <div class="tbl-wrap"><table>
+    <tbody>
+      <tr><td>Загрузка в админку</td><td class="num"><b>576 × 748 px</b> (исходник 288 × 374, x2)</td></tr>
+      <tr><td>Безопасная зона</td><td class="num">484 × 748 по центру, по бокам поля по 46 px — только фон</td></tr>
+      <tr><td>Зона маркировки</td><td class="num">правый верхний угол 122 × 64 — без важных элементов</td></tr>
+      <tr><td>Формат и вес</td><td>JPG, JPEG или PNG, RGB. Рекомендуем до 500 КБ, максимум 5 МБ</td></tr>
+      <tr><td>Скругления</td><td>в креативе нет, сайт скругляет углы сам: 12 px на всех экранах</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="pr-s3">
+  <h2 id="pr-s3">Как плейсмент меняется на адаптивах</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Ширина экрана</th><th>Размер баннера на сайте</th><th>Сетка</th><th>Как меняется</th></tr></thead>
+    <tbody>
+      <tr><td class="num">320 — 359</td><td class="num">от 148 × 228 до 167 × 247</td><td>2 колонки, промежуток 12, поле слева 12, справа 0</td><td>растёт с экраном, высота = ширина + 80; <span class="tag">самый узкий слот</span> на 320</td></tr>
+      <tr><td class="num">360 — 559</td><td class="num">от 158 × 238 до 257 × 337</td><td>2 колонки, промежуток 12</td><td>растёт с экраном, высота = ширина + 80</td></tr>
+      <tr><td class="num">560 — 767</td><td class="num">от 152 × 232 до 221 × 301</td><td>3 колонки, промежуток 20</td><td>растёт с экраном, высота = ширина + 80</td></tr>
+      <tr><td class="num">768 — 959</td><td class="num">от 161 × 241 до 208 × 288</td><td>4 колонки, промежуток 20</td><td>растёт с экраном, высота = ширина + 80</td></tr>
+      <tr><td class="num">960 — 1279</td><td class="num">от 209 × 295 до 288 × 374</td><td>4 колонки, без бокового меню</td><td>растёт с экраном, высота = ширина + 86; <span class="tag">самый широкий слот</span> на 1279</td></tr>
+      <tr><td class="num">1280 и шире</td><td class="num">212 × 298</td><td>4 колонки, боковое меню слева</td><td>ширина фиксирована</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Высота посчитана для карточки с ценой и названием в одну строку. Баннер тянется по высоте самой высокой карточки в ряду. Расстановка: при 3–4 колонках баннер в каждом 2-м ряду, при 2 колонках — в каждом 3-м; сторона чередуется: справа, потом слева.</p>
 </section>
 </div>
 
@@ -314,24 +387,17 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
 </div>
 
 <script>
-(function(){
-  var MW=1156, MH=1740;
-  var SAFE={x:200,y:0,w:756,h:1740};
-  var LABEL={w:244,h:128};
+  window.SCREEN_GROUPS=[["Mobile",[320,360]],["Tablet",[560,768]],["Desktop",[960,1280]]];
+function initCardSim(cfg){
+  var P=cfg.prefix||"";
+  var $id=function(id){return document.getElementById(P+id)};
+  var MW=cfg.MW, MH=cfg.MH;
+  var SAFE=cfg.SAFE;
+  var LABEL=cfg.LABEL;
 
   // measured presets: [screen width, slot/img w, img h, note]
-  window.SCREEN_GROUPS=[["Mobile",[320,360]],["Tablet",[560,768]],["Desktop",[960,1280]]];
-  var DATA={
-    home:{name:"Главная", list:[
-      ["320",132,278,""],["359",151.5,297.5,""],["360",144,290,""],["559",243.5,389.5,""],
-      ["560",149.3,295.3,""],["767",218.3,364.3,""],["768",161,311,""],["959",208.8,358.8,""],
-      ["960",190,370,""],["1279",269.8,449.8,""],["1280",172,352,""],["1920",172,352,"размер как на 1280"]]},
-    cat:{name:"Каталог", list:[
-      ["320",160.5,310.5,"страница не сжимается уже 345 px"],["359",161.5,311.5,""],["360",160.4,310.4,""],["559",253.5,403.5,""],
-      ["560",152,288,""],["767",221,357,""],["768",161,297,""],["768·2",161,370,"ряд с баннером на 2 карточки, самый узкий"],
-      ["959",208.8,344.8,""],["960",209,355,""],["1279",288.8,434.8,"самый широкий"],["1280",211.8,357.8,""],["1920",211.8,357.8,"размер как на 1280"]]}
-  };
-  var state={pl:"home", i:0};
+  var DATA=cfg.data;
+  var state={pl:Object.keys(DATA)[0], i:0};
 
   function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 
@@ -342,8 +408,9 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     im.onload=function(){
       var c=document.createElement("canvas"); c.width=MW; c.height=MH;
       var g=c.getContext("2d");
+      if(cfg.draw){ cfg.draw(g,im,MW,MH); } else {
       var sc=Math.max(MW/im.width, MH/im.height), w=im.width*sc, h=im.height*sc;
-      g.drawImage(im,(MW-w)/2,(MH-h)/2,w,h);
+      g.drawImage(im,(MW-w)/2,(MH-h)/2,w,h); }
       done(c.toDataURL("image/jpeg",.85));
     };
     im.onerror=function(){ done(SRC); };
@@ -407,19 +474,19 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     s+='<rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" fill="none" stroke="var(--fg)" stroke-width="'+(8*k)+'"/>';
     s+='<rect x="'+lx+'" y="'+ly+'" width="'+lw+'" height="'+lh+'" fill="var(--accent-soft)" fill-opacity=".6" stroke="var(--accent)" stroke-width="'+(6*k)+'"/>';
     s+='</svg>';
-    document.getElementById("crop-svg").innerHTML=fixVars(s);
+    $id("crop-svg").innerHTML=fixVars(s);
 
     var pctW=Math.round(c.w/IW*100), pctH=Math.round(c.h/IH*100);
     var ratio=(sw/sh).toFixed(2).replace(".",",");
-    document.getElementById("readout").innerHTML=
+    $id("readout").innerHTML=
       '<span>Экран <b>'+parseInt(p[0],10)+' px</b></span><span>Слот <b>'+sw+' × '+sh+'</b></span><span>Пропорция <b>'+ratio+'</b></span>'+
       '<span>Видно <b>'+pctW+' %</b> ширины и <b>'+pctH+' %</b> высоты '+(CUSTOM?'картинки':'главного макета')+'</span>'+
       (p[3]?'<span class="tag">'+p[3]+'</span>':'')+
       '<span class="tag '+(safeOk?'ok':'')+'">'+(safeOk?'безопасная зона видна целиком':'безопасная зона обрезается')+'</span>';
 
-    var live=document.getElementById("live");
+    var live=$id("live");
     var padded = false; var sw0=parseInt(p[0],10);
-    var radius = state.pl==="home" ? 16 : (sw0 >= 1280 ? 16 : 12);
+    var radius = cfg.radius(state.pl, sw0);
     live.className="slot"+(padded?" padded":"");
     live.style.width=(sw+(padded?16:0))+"px"; live.style.height=(sh+(padded?20:0))+"px";
     live.style.borderRadius=padded?"0":radius+"px";
@@ -431,7 +498,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
   }
 
   function chips(){
-    var box=document.getElementById("chips"); box.innerHTML="";
+    var box=$id("chips"); box.innerHTML="";
     window.SCREEN_GROUPS.forEach(function(g){
       var wrap=document.createElement("div"); wrap.className="chip-group";
       var lab=document.createElement("span"); lab.className="chip-group__label"; lab.textContent=g[0]; wrap.appendChild(lab);
@@ -439,7 +506,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
         var idx=DATA[state.pl].list.findIndex(function(p){return p[0]===String(w)});
         if(idx<0) return;
         var p=DATA[state.pl].list[idx];
-        var b=document.createElement("button"); b.type="button"; b.id="w-"+state.pl+"-"+idx;
+        var b=document.createElement("button"); b.type="button"; b.id=P+"w-"+state.pl+"-"+idx;
         b.textContent=w; b.title=p[3]||"";
         b.setAttribute("aria-pressed", idx===state.i?"true":"false");
         b.addEventListener("click",function(){state.i=idx;chips();render()});
@@ -448,54 +515,54 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       box.appendChild(wrap);
     });
   }
-  document.querySelectorAll(".seg button").forEach(function(b){
+  document.querySelectorAll("#"+P+"seg button").forEach(function(b){
     b.addEventListener("click",function(){
       state.pl=b.dataset.pl; state.i=0;
-      document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed", x===b?"true":"false")});
+      document.querySelectorAll("#"+P+"seg button").forEach(function(x){x.setAttribute("aria-pressed", x===b?"true":"false")});
       chips(); render();
     });
   });
 
   function analyse(name){
     var minW=1, minH=1;
-    ["home","cat"].forEach(function(pl){ DATA[pl].list.forEach(function(p){ var c=crop(p[1],p[2]); minW=Math.min(minW,c.w/IW); minH=Math.min(minH,c.h/IH); }); });
+    Object.keys(DATA).forEach(function(pl){ DATA[pl].list.forEach(function(p){ var c=crop(p[1],p[2]); minW=Math.min(minW,c.w/IW); minH=Math.min(minH,c.h/IH); }); });
     var r=IW/IH, target=MW/MH, fmt=function(x,n){return x.toFixed(n).replace(".",",")};
     var info='<b>'+name+'</b>: '+IW+' × '+IH+' px, пропорция '+fmt(r,3);
     var warn=[];
     if (Math.abs(r-target)>=0.005) {
-      warn.push('<b>Соотношение сторон не то.</b> У картинки '+fmt(r,3)+', а нужно '+fmt(target,3)+' (1156 × 1740 px). Картинка показана, но обрезаться будет иначе, чем в гайде.');
+      warn.push('<b>Соотношение сторон не то.</b> У картинки '+fmt(r,3)+', а нужно '+fmt(target,3)+' ('+MW+' × '+MH+' px). Картинка показана, но обрезаться будет иначе, чем в гайде.');
       if (r<target) {
         var cut=Math.round((1-minH)*100);
         warn.push('Картинка уже и выше, чем нужно: в самых широких баннерах срежутся верх и низ, в сумме до '+cut+' % высоты. Проверьте, что заголовок и плашки не упираются в верхний край.');
       } else {
-        warn.push('Картинка шире, чем нужно: по бокам обрежется больше. В самом узком баннере видно только '+Math.round(minW*100)+' % ширины, а безопасная зона гайда — центральные 65 %.');
+        warn.push('Картинка шире, чем нужно: по бокам обрежется больше. В самом узком баннере видно только '+Math.round(minW*100)+' % ширины, а безопасная зона гайда — центральные '+Math.round(SAFE.w/MW*100)+' %.');
       }
     }
-    if (IW<MW || IH<MH) warn.push('Картинка меньше 1156 × 1740 px: на экранах с высокой плотностью пикселей она может выглядеть нерезко.');
+    if (IW<MW || IH<MH) warn.push('Картинка меньше '+MW+' × '+MH+' px: на экранах с высокой плотностью пикселей она может выглядеть нерезко.');
     info+=' · в самом неудобном баннере видно '+Math.round(minW*100)+' % ширины и '+Math.round(minH*100)+' % высоты';
-    document.getElementById("fileinfo").innerHTML=info;
-    var w=document.getElementById("upwarn");
+    $id("fileinfo").innerHTML=info;
+    var w=$id("upwarn");
     if (warn.length){ w.innerHTML=warn.map(function(t){return '<span>'+t+'</span>'}).join(''); w.hidden=false; } else { w.innerHTML=''; w.hidden=true; }
   }
   function useImage(url, name){
     var im=new Image();
     im.onload=function(){ IMG=url; IW=im.naturalWidth; IH=im.naturalHeight; CUSTOM=true; analyse(name); render(); };
-    im.onerror=function(){ document.getElementById("fileinfo").innerHTML='<span class="warn">Не получилось открыть файл. Нужна картинка: JPG, PNG или WebP.</span>'; };
+    im.onerror=function(){ $id("fileinfo").innerHTML='<span class="warn">Не получилось открыть файл. Нужна картинка: JPG, PNG или WebP.</span>'; };
     im.src=url;
   }
   function readFile(f){
     if(!f) return;
-    if(!/^image\//.test(f.type)){ document.getElementById("fileinfo").innerHTML='<span class="warn">Это не картинка. Загрузите JPG, PNG или WebP.</span>'; return; }
+    if(!/^image\//.test(f.type)){ $id("fileinfo").innerHTML='<span class="warn">Это не картинка. Загрузите JPG, PNG или WebP.</span>'; return; }
     var fr=new FileReader(); fr.onload=function(){ useImage(fr.result, f.name); }; fr.readAsDataURL(f);
   }
-  document.getElementById("file").addEventListener("change",function(e){ readFile(e.target.files[0]); e.target.value=""; });
-  document.getElementById("reset").addEventListener("click",function(){
+  $id("file").addEventListener("change",function(e){ readFile(e.target.files[0]); e.target.value=""; });
+  $id("reset").addEventListener("click",function(){
     CUSTOM=false; IW=MW; IH=MH;
-    document.getElementById("fileinfo").textContent="";
-    var w=document.getElementById("upwarn"); w.hidden=true; w.innerHTML="";
+    $id("fileinfo").textContent="";
+    var w=$id("upwarn"); w.hidden=true; w.innerHTML="";
     makeCreative(function(u){ IMG=u; render(); });
   });
-  var simEl=document.querySelector(".sim");
+  var simEl=$id("sim");
   ["dragenter","dragover"].forEach(function(ev){ simEl.addEventListener(ev,function(e){ e.preventDefault(); simEl.classList.add("drag"); }); });
   ["dragleave","drop"].forEach(function(ev){ simEl.addEventListener(ev,function(e){ e.preventDefault(); simEl.classList.remove("drag"); }); });
   simEl.addEventListener("drop",function(e){ readFile(e.dataTransfer && e.dataTransfer.files[0]); });
@@ -505,7 +572,41 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
   });
   }
   if(document.fonts && document.fonts.ready){ Promise.race([document.fonts.load('800 40px Onest'), new Promise(function(r){setTimeout(r,1500)})]).then(start, start) } else start();
-})();
+}
+initCardSim({prefix:"", MW:1156, MH:1740, SAFE:{x:200,y:0,w:756,h:1740}, LABEL:{w:244,h:128},
+  radius:function(pl,sw0){ return pl==="home" ? 16 : (sw0 >= 1280 ? 16 : 12); },
+  data:{
+    home:{name:"Главная", list:[
+      ["320",132,278,""],["359",151.5,297.5,""],["360",144,290,""],["559",243.5,389.5,""],
+      ["560",149.3,295.3,""],["767",218.3,364.3,""],["768",161,311,""],["959",208.8,358.8,""],
+      ["960",190,370,""],["1279",269.8,449.8,""],["1280",172,352,""],["1920",172,352,"размер как на 1280"]]},
+    cat:{name:"Каталог", list:[
+      ["320",160.5,310.5,"страница не сжимается уже 345 px"],["359",161.5,311.5,""],["360",160.4,310.4,""],["559",253.5,403.5,""],
+      ["560",152,288,""],["767",221,357,""],["768",161,297,""],["768·2",161,370,"ряд с баннером на 2 карточки, самый узкий"],
+      ["959",208.8,344.8,""],["960",209,355,""],["1279",288.8,434.8,"самый широкий"],["1280",211.8,357.8,""],["1920",211.8,357.8,"размер как на 1280"]]}
+  }});
+initCardSim({prefix:"pr-", MW:576, MH:748, SAFE:{x:46,y:0,w:484,h:748}, LABEL:{w:122,h:64},
+  radius:function(){ return 12; },
+  // sample creative for the promo format: photo without the baked-in text, offer inside the safe zone, below the label corner
+  draw:function(g,im,W,H){
+    var w=780, h=im.height*w/im.width, x=(W-w)/2, y=H-h;
+    g.drawImage(im,x,y,w,h);
+    var gr=g.createLinearGradient(0,0,0,360); gr.addColorStop(0,"rgba(18,52,110,.92)"); gr.addColorStop(.6,"rgba(18,52,110,.55)"); gr.addColorStop(1,"rgba(18,52,110,0)");
+    g.fillStyle=gr; g.fillRect(0,0,W,360);
+    var L=70; g.fillStyle="#fff"; g.textBaseline="alphabetic";
+    g.font='800 46px "Magnit Box","Onest",Arial,sans-serif';
+    ["Выиграйте дачу","и другие","ценные призы"].forEach(function(t,i){ g.fillText(t,L,128+i*52); });
+    g.font='600 26px "Magnit Sans","Onest",Arial,sans-serif';
+    var pt="До 19 мая", pw=g.measureText(pt).width+32, py=262;
+    g.fillStyle="#e4002b"; g.beginPath(); g.moveTo(L+22,py); g.arcTo(L+pw,py,L+pw,py+44,22); g.arcTo(L+pw,py+44,L,py+44,22); g.arcTo(L,py+44,L,py,22); g.arcTo(L,py,L+pw,py,22); g.closePath(); g.fill();
+    g.fillStyle="#fff"; g.fillText(pt,L+16,py+30);
+  },
+  data:{
+    promo:{name:"Страница акций", list:[
+      ["320",148,228,"самый узкий"],["359",167.5,247.5,""],["360",158,238,""],["559",257.5,337.5,""],
+      ["560",152,232,""],["767",221,301,""],["768",161,241,""],["959",208.8,288.8,""],
+      ["960",209,295,""],["1279",288.8,374.8,"самый широкий"],["1280",212,298,""],["1920",212,298,"размер как на 1280"]]}
+  }});
 </script>
 
 <script>
@@ -624,9 +725,9 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
 </script>
 <script>
 (function(){
-  var tabs={card:document.getElementById('tab-card'),ticker:document.getElementById('tab-ticker')};
-  var panels={card:document.getElementById('panel-card'),ticker:document.getElementById('panel-ticker')};
-  var titles={card:'Баннер-карточка товара',ticker:'Бегущая строка'};
+  var tabs={card:document.getElementById('tab-card'),promo:document.getElementById('tab-promo'),ticker:document.getElementById('tab-ticker')};
+  var panels={card:document.getElementById('panel-card'),promo:document.getElementById('panel-promo'),ticker:document.getElementById('panel-ticker')};
+  var titles={card:'Баннер-карточка товара',promo:'Баннер-карточка акции',ticker:'Бегущая строка'};
   function show(id){
     if(!panels[id]) id='card';
     Object.keys(panels).forEach(function(k){ panels[k].hidden = k!==id; tabs[k].setAttribute('aria-selected', k===id?'true':'false'); });
